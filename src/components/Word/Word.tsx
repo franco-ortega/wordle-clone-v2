@@ -17,6 +17,8 @@ export default function Word({ word, answer }: Props) {
 
 	// needs to check if current word is active word (letters are being typed) or if it is a previous word (letters have been submitted) or if it is a future word (letters are empty) - a counter could keep track of the current word index and compare it to the index of the word being rendered
 
+	// UPDATE: instead of passing the correct letter, I will pass the state of the letter being submitted in comparison to the options: submitted, current, correct or not, etc - perhaps this will be handled by a function that will take in the letter and assess its state
+
 	return (
 		<div className={styles.Word}>
 			{word.map((letter, index) => (
