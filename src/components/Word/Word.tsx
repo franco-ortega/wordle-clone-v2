@@ -20,6 +20,8 @@ export default function Word({ word, answer, activeWord }: Props) {
 
 	// UPDATE: instead of passing the correct letter, I will pass the state of the letter being submitted in comparison to the options: submitted, current, correct or not, etc - perhaps this will be handled by a function that will take in the letter and assess its state
 
+	// UPDATE 2: need to add STATE for letter that is correct but in wrong position, such as MISPLACED
+
 	const assessLetter = (
 		letter: string,
 		index: number,
