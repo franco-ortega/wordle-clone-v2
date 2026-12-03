@@ -1,1 +1,1 @@
-export type LetterState = 'EMPTY' | 'FILLED' | 'CORRECT' | 'PRESENT' | 'ABSENT';
+export type LetterState = 'EMPTY' | 'FILLED' | 'CORRECT' | 'INCORRECT';

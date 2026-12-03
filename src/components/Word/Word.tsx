@@ -19,10 +19,29 @@ export default function Word({ word, answer }: Props) {
 
 	// UPDATE: instead of passing the correct letter, I will pass the state of the letter being submitted in comparison to the options: submitted, current, correct or not, etc - perhaps this will be handled by a function that will take in the letter and assess its state
 
+	const assessLetter = (
+		letter: string,
+		index: number,
+	): 'EMPTY' | 'FILLED' | 'CORRECT' | 'INCORRECT' => {
+		if (letter === '') {
+			return 'EMPTY';
+		} else if (letter !== '' && letter !== answer[index]) {
+			return 'FILLED';
+		} else if (letter === answer[index]) {
+			return 'CORRECT';
+		} else {
+			return 'INCORRECT';
+		}
+	};
+
 	return (
 		<div className={styles.Word}>
 			{word.map((letter, index) => (
-				<Letter key={index} letter={letter} correctLetter={answer[index]} />
+				<Letter
+					key={index}
+					letter={letter}
+					letterState={assessLetter(letter, index)}
+				/>
 			))}
 		</div>
 	);
