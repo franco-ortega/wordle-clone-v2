@@ -20,24 +20,44 @@ export default function Home() {
 				<section>
 					This is the testing ground for a single Letter component:
 					<div>
-						<Letter letter={'Q'} correctLetter={'Q'} />
-						<Letter letter={'Q'} correctLetter={'X'} />
+						<Letter letter={'Q'} letterState={'CORRECT'} />
+						<Letter letter={'Q'} letterState={'INCORRECT'} />
 					</div>
 				</section>
 				<section>
 					This is the testing ground to display a single Word component:
-					<Word word={testWord} answer={testAnswer} />
+					<Word word={testWord} answer={testAnswer} activeWord={true} />
 				</section>
 				<section>
 					Testing ground to display a grid of Word components (5x6) for the game
 					board:
 					<div>
-						<Word word={testWord} answer={testAnswer} />
-						<Word word={['S', 'W', 'O', 'R', 'D']} answer={testAnswer} />
-						<Word word={['S', 'T', '', '', '']} answer={testAnswer} />
-						<Word word={['', '', '', '', '']} answer={testAnswer} />
-						<Word word={['', '', '', '', '']} answer={testAnswer} />
-						<Word word={['', '', '', '', '']} answer={testAnswer} />
+						<Word word={testWord} answer={testAnswer} activeWord={false} />
+						<Word
+							word={['S', 'W', 'O', 'R', 'D']}
+							answer={testAnswer}
+							activeWord={false}
+						/>
+						<Word
+							word={['S', 'T', '', '', '']}
+							answer={testAnswer}
+							activeWord={true}
+						/>
+						<Word
+							word={['', '', '', '', '']}
+							answer={testAnswer}
+							activeWord={false}
+						/>
+						<Word
+							word={['', '', '', '', '']}
+							answer={testAnswer}
+							activeWord={false}
+						/>
+						<Word
+							word={['', '', '', '', '']}
+							answer={testAnswer}
+							activeWord={false}
+						/>
 					</div>
 				</section>
 			</main>

@@ -4,9 +4,10 @@ import styles from './Word.module.css';
 type Props = {
 	word: string[];
 	answer: string;
+	activeWord: boolean;
 };
 
-export default function Word({ word, answer }: Props) {
+export default function Word({ word, answer, activeWord }: Props) {
 	// multiple states for word:
 	// 1. current word (letters are being typed)
 	// ... 1a. filled (letters are present - not submitted yet)
@@ -22,15 +23,18 @@ export default function Word({ word, answer }: Props) {
 	const assessLetter = (
 		letter: string,
 		index: number,
-	): 'EMPTY' | 'FILLED' | 'CORRECT' | 'INCORRECT' => {
+		activeWord: boolean,
+	): 'EMPTY' | 'FILLED' | 'CORRECT' | 'INCORRECT' | 'ERROR' => {
 		if (letter === '') {
 			return 'EMPTY';
-		} else if (letter !== '' && letter !== answer[index]) {
+		} else if (activeWord && letter !== '' && letter !== answer[index]) {
 			return 'FILLED';
 		} else if (letter === answer[index]) {
 			return 'CORRECT';
-		} else {
+		} else if (!activeWord && letter !== answer[index]) {
 			return 'INCORRECT';
+		} else {
+			return 'ERROR';
 		}
 	};
 
@@ -40,7 +44,7 @@ export default function Word({ word, answer }: Props) {
 				<Letter
 					key={index}
 					letter={letter}
-					letterState={assessLetter(letter, index)}
+					letterState={assessLetter(letter, index, activeWord)}
 				/>
 			))}
 		</div>
