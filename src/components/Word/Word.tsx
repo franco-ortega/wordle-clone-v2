@@ -3,9 +3,10 @@ import styles from './Word.module.css';
 
 type Props = {
 	word: string[];
+	answer: string;
 };
 
-export default function Word({ word }: Props) {
+export default function Word({ word, answer }: Props) {
 	// multiple states for word:
 	// 1. current word (letters are being typed)
 	// ... 1a. filled (letters are present - not submitted yet)
@@ -14,10 +15,14 @@ export default function Word({ word }: Props) {
 	// ... 2a. word hasn't been reached yet (letters are empty)
 	// ... 2b. previous word (has been submitted - letters are filled and submitted)
 
+	// needs to check if current word is active word (letters are being typed) or if it is a previous word (letters have been submitted) or if it is a future word (letters are empty) - a counter could keep track of the current word index and compare it to the index of the word being rendered
+
+	// UPDATE: instead of passing the correct letter, I will pass the state of the letter being submitted in comparison to the options: submitted, current, correct or not, etc - perhaps this will be handled by a function that will take in the letter and assess its state
+
 	return (
 		<div className={styles.Word}>
 			{word.map((letter, index) => (
-				<Letter key={index} letter={letter} />
+				<Letter key={index} letter={letter} correctLetter={answer[index]} />
 			))}
 		</div>
 	);
