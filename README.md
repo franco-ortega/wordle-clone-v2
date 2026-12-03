@@ -21,6 +21,8 @@ This app will be a Wordle clone to practice the logic required to run the featur
 - Start session 11-23-26
 - Start session 11-25-26 - end session
 
+- Start session 12-02-26
+
 ### To Do
 
 1. Determine the origin of padding or margin between Word components inside game grid
