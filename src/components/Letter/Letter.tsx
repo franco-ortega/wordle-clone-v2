@@ -1,8 +1,9 @@
+import type { LetterState } from '../../utils/types';
 import styles from './Letter.module.css';
 
 type Props = {
 	letter?: string;
-	letterState?: 'EMPTY' | 'FILLED' | 'CORRECT' | 'PRESENT' | 'ABSENT';
+	letterState?: LetterState;
 };
 export default function Letter({ letter, letterState }: Props) {
 	// multiple states for letter:
@@ -16,9 +17,11 @@ export default function Letter({ letter, letterState }: Props) {
 	// 5. ABSENT (letter is not in the word)
 	// -- mid green gray
 
+	console.log({ letter, letterState });
+
 	return (
 		<p
-			className={`${styles.Letter} ${letterState === 'FILLED' ? styles.filled : ''}`}
+			className={`${styles.Letter} ${letter ? styles.filled : ''} ${letterState === 'CORRECT' ? styles.correct : ''} ${letterState === 'INCORRECT' ? styles.incorrect : ''}`}
 		>
 			{letter}
 		</p>

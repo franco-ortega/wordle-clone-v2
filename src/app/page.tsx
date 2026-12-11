@@ -3,6 +3,12 @@ import styles from './page.module.css';
 import Letter from '@/components/Letter/Letter';
 
 const testWord = ['H', 'E', 'L', 'L', 'O'];
+const testAnswer = 'SWIFT';
+
+// Word is submitted
+// Word is current
+// Word is pending
+// compare this to number of guesses
 
 export default function Home() {
 	return (
@@ -14,27 +20,44 @@ export default function Home() {
 				<section>
 					This is the testing ground for a single Letter component:
 					<div>
-						<Letter letter='H' />
+						<Letter letter={'Q'} letterState={'CORRECT'} />
+						<Letter letter={'Q'} letterState={'INCORRECT'} />
 					</div>
 				</section>
 				<section>
 					This is the testing ground to display a single Word component:
-					<Word word={testWord} />
+					<Word word={testWord} answer={testAnswer} activeWord={true} />
 				</section>
 				<section>
 					Testing ground to display a grid of Word components (5x6) for the game
 					board:
 					<div>
-						{/* {Array.from({ length: 6 }).map((_, rowIndex) => (
-							<Word key={rowIndex} word={Array(5).fill('')} />
-						))} */}
-
-						<Word word={testWord} />
-						<Word word={['', '', '', '', '']} />
-						<Word word={['', '', '', '', '']} />
-						<Word word={['', '', '', '', '']} />
-						<Word word={['', '', '', '', '']} />
-						<Word word={['', '', '', '', '']} />
+						<Word word={testWord} answer={testAnswer} activeWord={false} />
+						<Word
+							word={['S', 'W', 'O', 'R', 'D']}
+							answer={testAnswer}
+							activeWord={false}
+						/>
+						<Word
+							word={['S', 'T', '', '', '']}
+							answer={testAnswer}
+							activeWord={true}
+						/>
+						<Word
+							word={['', '', '', '', '']}
+							answer={testAnswer}
+							activeWord={false}
+						/>
+						<Word
+							word={['', '', '', '', '']}
+							answer={testAnswer}
+							activeWord={false}
+						/>
+						<Word
+							word={['', '', '', '', '']}
+							answer={testAnswer}
+							activeWord={false}
+						/>
 					</div>
 				</section>
 			</main>
