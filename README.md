@@ -25,6 +25,7 @@ This app will be a Wordle clone to practice the logic required to run the featur
 - Start session 12-04-26
 
 - Start session 12-06-26
+- Start session 12-11-26
 
 ### To Do
 
