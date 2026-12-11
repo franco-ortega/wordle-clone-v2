@@ -4,9 +4,8 @@ import styles from './Letter.module.css';
 type Props = {
 	letter?: string;
 	letterState?: LetterState;
-	correctLetter?: string;
 };
-export default function Letter({ letter, letterState, correctLetter }: Props) {
+export default function Letter({ letter, letterState }: Props) {
 	// multiple states for letter:
 	// 1. EMPTY (no letter)
 	// 2. FILLED (letter is present)
@@ -18,11 +17,11 @@ export default function Letter({ letter, letterState, correctLetter }: Props) {
 	// 5. ABSENT (letter is not in the word)
 	// -- mid green gray
 
-	console.log({ correctLetter, letter, letterState });
+	console.log({ letter, letterState });
 
 	return (
 		<p
-			className={`${styles.Letter} ${letter ? styles.filled : ''} ${letter === correctLetter ? styles.correct : ''} ${letter && letter !== correctLetter ? styles.incorrect : ''}`}
+			className={`${styles.Letter} ${letter ? styles.filled : ''} ${letterState === 'CORRECT' ? styles.correct : ''} ${letterState === 'INCORRECT' ? styles.incorrect : ''}`}
 		>
 			{letter}
 		</p>
