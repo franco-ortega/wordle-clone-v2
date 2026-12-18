@@ -8,7 +8,7 @@ This app will be a Wordle clone to practice the logic required to run the featur
 
 ### Sessions
 
-- Start session 12-17-26
+- Start session 12-17-26 - end session
 - Start session 12-13-26 - end session
 
 - Start session 12-06-26
