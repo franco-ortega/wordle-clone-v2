@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import Letter from '../Letter/Letter';
 import styles from './Word.module.css';
 
@@ -8,6 +11,7 @@ type Props = {
 };
 
 export default function Word({ word, answer, activeWord }: Props) {
+	const [isActiveLetter, setIsActiveLetter] = useState<boolean>(false);
 	// multiple states for word:
 	// 1. current word (letters are being typed)
 	// ... 1a. filled (letters are present - not submitted yet)
@@ -47,6 +51,7 @@ export default function Word({ word, answer, activeWord }: Props) {
 					key={index}
 					letter={letter}
 					letterState={assessLetter(letter, index, activeWord)}
+					isActiveLetter={activeWord}
 				/>
 			))}
 		</div>
